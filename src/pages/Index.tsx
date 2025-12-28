@@ -1,13 +1,24 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { MainLayout } from '@/components/layout/MainLayout';
+import { HeroBanner } from '@/components/anime/HeroBanner';
+import { AnimeRow } from '@/components/anime/AnimeRow';
+import { GenreSection } from '@/components/anime/GenreSection';
+import { mockAnime, getFeaturedAnime, getTrendingAnime, getAnimeByGenre } from '@/data/mockAnime';
 
 const Index = () => {
+  const featuredAnime = getFeaturedAnime();
+  const trendingAnime = getTrendingAnime();
+  const actionAnime = getAnimeByGenre('action');
+  const romanceAnime = getAnimeByGenre('romance');
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
+    <MainLayout>
+      <HeroBanner featuredAnime={featuredAnime} />
+      <AnimeRow title="Trending Now" anime={trendingAnime} />
+      <GenreSection />
+      <AnimeRow title="Action & Adventure" anime={actionAnime} />
+      <AnimeRow title="Romance" anime={romanceAnime} />
+      <AnimeRow title="New Releases" anime={mockAnime} />
+    </MainLayout>
   );
 };
 
